@@ -102,9 +102,9 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px}
   <div class="acts"><button id="edCancel">Cancel</button><button id="edApply" class="primary">Apply</button></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js" integrity="sha384-2p6U+1mmqF10USehFeRiyG2ESG9FwIqN+jxULn5w9jjQIihSn9Pt13dVCn/Hawjn" crossorigin="anonymous"></script>
 <script src="/library/textswap/scrub.js"></script>
 <script>
 "use strict";
@@ -150,9 +150,11 @@ let selecting = false, ocrWorker = null, current = null;
 /* ---------- setup ---------- */
 (async function init(){
   try {
+    // Hash-checked like the script tags above: the worker runs as this site. No fallback to the bare
+    // URL, because that would load exactly the code the check just refused.
     const wsrc = CDN+'pdfjs-dist@3.11.174/build/pdf.worker.min.js';
-    try { const t = await (await fetch(wsrc)).text(); pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([t],{type:'text/javascript'})); }
-    catch(e){ pdfjsLib.GlobalWorkerOptions.workerSrc = wsrc; }
+    const t = await (await fetch(wsrc, {integrity: 'sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2'})).text();
+    pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([t],{type:'text/javascript'}));
     status('Ready');
   } catch(e){ status('Could not load libraries — check your internet connection'); }
 })();
@@ -242,11 +244,11 @@ function addBox(page, b){
 }
 
 /* ---------- OCR (only for scans & images; runs locally in the browser) ---------- */
-function loadScript(src){ return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); }); }
+function loadScript(src, integrity){ return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.integrity = integrity; s.crossOrigin = 'anonymous'; s.onload = res; s.onerror = rej; document.head.append(s); }); }
 async function getOcr(){
   if (!ocrWorker){
     status('Loading text reader (first time only)…');
-    await loadScript(CDN+'tesseract.js@5.1.1/dist/tesseract.min.js');
+    await loadScript(CDN+'tesseract.js@5.1.1/dist/tesseract.min.js', 'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F');
     ocrWorker = await Tesseract.createWorker('eng', 1);
     await ocrWorker.setParameters({preserve_interword_spaces: '1'});
   }
