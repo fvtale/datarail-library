@@ -360,7 +360,7 @@
           "path": "/Microboard/"
         }
       ],
-      "keywords": "microboard manhattan nyc new york city 3d model miniature map subway mta trains live real time message board pins buildings terrain x-ray heat traffic weather sky air quality fire crime network wifi linknyc citi bike jukebox three.js"
+      "keywords": "microboard manhattan nyc new york city 3d model miniature map subway mta trains live real time message board pins buildings terrain x-ray heat traffic weather sky air quality fire crime network wifi linknyc citi bike jukebox three.js air rights topout zoning headroom"
     },
     {
       "title": "Which 23rd?",
@@ -375,13 +375,23 @@
     },
     {
       "title": "Topout",
-      "path": "/Topout/",
+      "path": "/library/topout/",
       "group": "projects",
-      "desc": "How much more every NYC lot may still build: all five boroughs' tax lots coloured by unused zoning floor area or by room under the height cap, with an open XML feed of every lot.",
+      "desc": "How much more every NYC lot may still build: all 857,000 tax lots by unused zoning floor area or room under the height cap, on a five-borough map and as the Air rights filter on Microboard's 3D Manhattan.",
       "tag": {
-        "text": "Estimates · city data",
+        "text": "Live · map and 3D",
         "kind": "live"
       },
+      "sub": [
+        {
+          "label": "Open the map",
+          "path": "/Topout/"
+        },
+        {
+          "label": "Air rights in 3D",
+          "path": "/NYC/"
+        }
+      ],
       "keywords": "topout top out air rights development rights unused floor area far zoning height cap limit headroom build up extra floors pluto zoning resolution contextual districts landmarks historic districts real estate development nyc new york manhattan bronx brooklyn queens staten island five boroughs map xml feed microboard"
     },
     {
