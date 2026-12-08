@@ -1,0 +1,387 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t">
+  <title id="t">Topout: a New York skyline drawn as circuit traces, with room left to build marked above the roofs</title>
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="hazard" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="16" fill="#e0b25c"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#42f5ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#42f5ff" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .t { fill: none; stroke: #42f5ff; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round;
+         stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s cubic-bezier(.6,0,.3,1) forwards; }
+    .bus { stroke: #1c3a44; stroke-width: 2; }
+    .p { fill: none; stroke: #42ffb3; stroke-width: 2.4; stroke-linecap: round; filter: url(#glow);
+         stroke-dasharray: .035 .965; stroke-dashoffset: 1; opacity: 0; animation: pulse 5s linear infinite; }
+    .pad { fill: #05070b; stroke: #42f5ff; stroke-width: 1.4; opacity: 0; animation: on .4s ease-out forwards; }
+    .via { fill: #42f5ff; opacity: 0; animation: on .3s ease-out forwards; }
+    .lit { fill: #42ffb3; animation: on .3s ease-out forwards, flicker 7s steps(1) infinite; }
+    .room { fill: none; stroke: #e0b25c; stroke-width: 1.2; stroke-dasharray: 5 5; opacity: 0;
+            animation: on .8s ease-out forwards, march 1.2s linear infinite; }
+    .crane { fill: none; stroke: #e0b25c; stroke-width: 1.3; stroke-linejoin: round; opacity: 0;
+             animation: on .8s ease-out forwards; }
+    .swing { transform-box: view-box; animation: swing 4.5s ease-in-out infinite alternate; }
+    .haz { opacity: .16; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes on { to { opacity: 1; } }
+    @keyframes pulse { 0% { stroke-dashoffset: 1; opacity: 1; } 60% { stroke-dashoffset: 0; opacity: 1; } 61%, 100% { opacity: 0; } }
+    @keyframes march { to { stroke-dashoffset: -20; } }
+    @keyframes flicker { 0%, 100% { opacity: 1; } 47% { opacity: .25; } 49% { opacity: 1; } 83% { opacity: .5; } }
+    @keyframes swing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .t, .pad, .via, .lit, .room, .crane, .swing, .p { animation: none; stroke-dashoffset: 0; opacity: 1; }
+      .p { display: none; }
+      .lit { opacity: 1; }
+    }
+  </style>
+  <rect x="0" y="406" width="1200" height="8" fill="url(#hazard)" class="haz"/>
+  <rect x="0" y="300" width="1200" height="60" fill="url(#fade)"/>
+  <path class="t bus" pathLength="1" style="animation-delay:0s" d="M0 392 H1200"/>
+  <path class="t" pathLength="1" style="animation-delay:.2s;stroke-opacity:.5" d="M0 360 H1200"/>
+  <path class="t" pathLength="1" style="animation-delay:1.3s;animation-duration:.5s" d="M34 360 L34 392"/>
+  <circle class="pad" cx="34" cy="392" r="3" style="animation-delay:1.5s"/>
+  <path class="t" pathLength="1" style="animation-delay:1.3s;animation-duration:.5s" d="M86 360 L86 372 L72 386 L72 392"/>
+  <circle class="pad" cx="72" cy="392" r="3" style="animation-delay:1.5s"/>
+  <path class="t" pathLength="1" style="animation-delay:1.7s" d="M28 360 L28 260 L92 260 L92 360"/>
+  <path class="p" pathLength="1" style="animation-delay:3.3s" d="M28 360 L28 260 L92 260 L92 360"/>
+  <circle class="pad" cx="28" cy="260" r="2.4" style="animation-delay:2.1s"/>
+  <circle class="pad" cx="92" cy="260" r="2.4" style="animation-delay:2.2s"/>
+  <circle class="via" cx="54.5" cy="348" r="1.2" style="animation-delay:2.9s;fill-opacity:.45"/>
+  <circle class="via" cx="76.5" cy="348" r="1.2" style="animation-delay:2.9s;fill-opacity:.45"/>
+  <circle class="via" cx="43.5" cy="322" r="1.2" style="animation-delay:2.9s;fill-opacity:.45"/>
+  <circle class="via" cx="65.5" cy="322" r="1.2" style="animation-delay:2.8s;fill-opacity:.45"/>
+  <circle class="via" cx="54.5" cy="309" r="1.2" style="animation-delay:3s;fill-opacity:.45"/>
+  <circle class="via" cx="76.5" cy="296" r="1.2" style="animation-delay:3s;fill-opacity:.45"/>
+  <circle class="lit" cx="43.5" cy="283" r="1.6" style="animation-delay:2.8s,3s"/>
+  <circle class="via" cx="54.5" cy="283" r="1.2" style="animation-delay:2.9s;fill-opacity:.45"/>
+  <path class="t" pathLength="1" style="animation-delay:1.1s;animation-duration:.5s" d="M116 360 L116 392"/>
+  <circle class="pad" cx="116" cy="392" r="3" style="animation-delay:1.3s"/>
+  <path class="t" pathLength="1" style="animation-delay:1.1s;animation-duration:.5s" d="M164 360 L164 372 L150 386 L150 392"/>
+  <circle class="pad" cx="150" cy="392" r="3" style="animation-delay:1.3s"/>
+  <path class="t" pathLength="1" style="animation-delay:1.5s" d="M110 360 L110 195 L120 195 L120 165 L160 165 L160 195 L170 195 L170 360"/>
+  <path class="p" pathLength="1" style="animation-delay:3.3s" d="M110 360 L110 195 L120 195 L120 165 L160 165 L160 195 L170 195 L170 360"/>
+  <circle class="pad" cx="110" cy="195" r="2.4" style="animation-delay:1.9s"/>
+  <circle class="pad" cx="120" cy="195" r="2.4" style="animation-delay:2s"/>
+  <circle class="pad" cx="120" cy="165" r="2.4" style="animation-delay:2.1s"/>
+  <circle class="pad" cx="160" cy="165" r="2.4" style="animation-delay:2.1s"/>
+  <circle class="pad" cx="160" cy="195" r="2.4" style="animation-delay:2.2s"/>
+  <circle class="pad" cx="170" cy="195" r="2.4" style="animation-delay:2.3s"/>
+  <circle class="via" cx="123.5" cy="348" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="via" cx="145.5" cy="348" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="156.5" cy="348" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="via" cx="145.5" cy="335" r="1.2" style="animation-delay:2.5s;fill-opacity:.45"/>
+  <circle class="via" cx="156.5" cy="335" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="via" cx="145.5" cy="322" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="via" cx="145.5" cy="296" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="via" cx="123.5" cy="283" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="via" cx="156.5" cy="283" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="lit" cx="123.5" cy="270" r="1.6" style="animation-delay:2.6s,7s"/>
+  <circle class="via" cx="134.5" cy="270" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="via" cx="123.5" cy="257" r="1.2" style="animation-delay:3s;fill-opacity:.45"/>
+  <circle class="lit" cx="134.5" cy="244" r="1.6" style="animation-delay:2.7s,0.5s"/>
+  <circle class="via" cx="145.5" cy="244" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="via" cx="145.5" cy="231" r="1.2" style="animation-delay:2.8s;fill-opacity:.45"/>
+  <circle class="via" cx="156.5" cy="231" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="via" cx="134.5" cy="218" r="1.2" style="animation-delay:3s;fill-opacity:.45"/>
+  <circle class="via" cx="156.5" cy="218" r="1.2" style="animation-delay:2.8s;fill-opacity:.45"/>
+  <path class="t" pathLength="1" style="animation-delay:0.9s;animation-duration:.5s" d="M199 360 L199 392"/>
+  <circle class="pad" cx="199" cy="392" r="3" style="animation-delay:1.1s"/>
+  <path class="t" pathLength="1" style="animation-delay:0.9s;animation-duration:.5s" d="M265 360 L265 372 L251 386 L251 392"/>
+  <circle class="pad" cx="251" cy="392" r="3" style="animation-delay:1.1s"/>
+  <path class="t" pathLength="1" style="animation-delay:1.3s" d="M193 360 L193 210 L204 210 L204 152 L215 152 L215 110 L249 110 L249 152 L260 152 L260 210 L271 210 L271 360"/>
+  <path class="p" pathLength="1" style="animation-delay:5.8s" d="M193 360 L193 210 L204 210 L204 152 L215 152 L215 110 L249 110 L249 152 L260 152 L260 210 L271 210 L271 360"/>
+  <path class="t" pathLength="1" style="animation-delay:2.6s;animation-duration:.6s" d="M232 110 L232 48"/>
+  <circle class="pad" cx="232" cy="48" r="2.6" style="animation-delay:3.1s;stroke:#42ffb3"/>
+  <path class="t" pathLength="1" style="animation-delay:2.5s;animation-duration:.6s" d="M215 110 A17 15.3 0 0 1 249 110"/>
+  <path class="t" pathLength="1" style="animation-delay:2.6s;animation-duration:.6s" d="M221 119 A11 9.9 0 0 1 243 119"/>
+  <path class="t" pathLength="1" style="animation-delay:2.8s;animation-duration:.6s" d="M227 128 A5 4.5 0 0 1 237 128"/>
+  <circle class="pad" cx="193" cy="210" r="2.4" style="animation-delay:1.7s"/>
+  <circle class="pad" cx="204" cy="210" r="2.4" style="animation-delay:1.8s"/>
+  <circle class="pad" cx="204" cy="152" r="2.4" style="animation-delay:1.9s"/>
+  <circle class="pad" cx="215" cy="152" r="2.4" style="animation-delay:1.9s"/>
+  <circle class="pad" cx="215" cy="110" r="2.4" style="animation-delay:2s"/>
+  <circle class="pad" cx="249" cy="110" r="2.4" style="animation-delay:2.1s"/>
+  <circle class="pad" cx="249" cy="152" r="2.4" style="animation-delay:2.2s"/>
+  <circle class="pad" cx="260" cy="152" r="2.4" style="animation-delay:2.3s"/>
+  <circle class="pad" cx="260" cy="210" r="2.4" style="animation-delay:2.3s"/>
+  <circle class="pad" cx="271" cy="210" r="2.4" style="animation-delay:2.4s"/>
+  <circle class="via" cx="232" cy="348" r="1.2" style="animation-delay:2.3s;fill-opacity:.45"/>
+  <circle class="via" cx="254" cy="348" r="1.2" style="animation-delay:2.5s;fill-opacity:.45"/>
+  <circle class="lit" cx="232" cy="335" r="1.6" style="animation-delay:2.6s,0.9s"/>
+  <circle class="via" cx="210" cy="322" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="via" cx="254" cy="322" r="1.2" style="animation-delay:2.5s;fill-opacity:.45"/>
+  <circle class="via" cx="221" cy="309" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="254" cy="309" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="via" cx="210" cy="296" r="1.2" style="animation-delay:2.5s;fill-opacity:.45"/>
+  <circle class="via" cx="221" cy="296" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="via" cx="221" cy="283" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="232" cy="270" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="243" cy="257" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="254" cy="257" r="1.2" style="animation-delay:2.5s;fill-opacity:.45"/>
+  <circle class="via" cx="221" cy="244" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="via" cx="243" cy="244" r="1.2" style="animation-delay:2.8s;fill-opacity:.45"/>
+  <circle class="via" cx="243" cy="231" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <path class="t" pathLength="1" style="animation-delay:0.8s;animation-duration:.5s" d="M295 360 L295 392"/>
+  <circle class="pad" cx="295" cy="392" r="3" style="animation-delay:0.9s"/>
+  <path class="t" pathLength="1" style="animation-delay:0.8s;animation-duration:.5s" d="M341 360 L341 372 L327 386 L327 392"/>
+  <circle class="pad" cx="327" cy="392" r="3" style="animation-delay:0.9s"/>
+  <path class="t" pathLength="1" style="animation-delay:1.1s" d="M289 360 L289 282 L347 282 L347 360"/>
+  <path class="p" pathLength="1" style="animation-delay:5.4s" d="M289 360 L289 282 L347 282 L347 360"/>
+  <circle class="pad" cx="289" cy="282" r="2.4" style="animation-delay:1.5s"/>
+  <circle class="pad" cx="347" cy="282" r="2.4" style="animation-delay:1.6s"/>
+  <circle class="lit" cx="307" cy="348" r="1.6" style="animation-delay:2s,0.8s"/>
+  <circle class="lit" cx="318" cy="348" r="1.6" style="animation-delay:2.3s,6.6s"/>
+  <circle class="lit" cx="329" cy="348" r="1.6" style="animation-delay:2.1s,4.7s"/>
+  <circle class="via" cx="307" cy="335" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="318" cy="322" r="1.2" style="animation-delay:2.1s;fill-opacity:.45"/>
+  <circle class="via" cx="329" cy="322" r="1.2" style="animation-delay:2.5s;fill-opacity:.45"/>
+  <circle class="via" cx="307" cy="309" r="1.2" style="animation-delay:2.3s;fill-opacity:.45"/>
+  <circle class="via" cx="318" cy="309" r="1.2" style="animation-delay:2.3s;fill-opacity:.45"/>
+  <circle class="lit" cx="329" cy="309" r="1.6" style="animation-delay:2.2s,4.5s"/>
+  <path class="room" style="animation-delay:2.7s,2.7s" d="M289 282 L289 212 L347 212 L347 282"/>
+  <text x="351" y="220" class="room" style="animation-delay:3s,0s;stroke:none;fill:#e0b25c;font:9px ui-monospace,Consolas,monospace">+7F</text>
+  <path class="t" pathLength="1" style="animation-delay:0.5s;animation-duration:.5s" d="M370 360 L370 392"/>
+  <circle class="pad" cx="370" cy="392" r="3" style="animation-delay:0.7s"/>
+  <path class="t" pathLength="1" style="animation-delay:0.5s;animation-duration:.5s" d="M470 360 L470 372 L456 386 L456 392"/>
+  <circle class="pad" cx="456" cy="392" r="3" style="animation-delay:0.7s"/>
+  <path class="t" pathLength="1" style="animation-delay:0.9s" d="M364 360 L364 242 L379 242 L379 154 L394 154 L394 106 L407 106 L407 76 L433 76 L433 106 L446 106 L446 154 L461 154 L461 242 L476 242 L476 360"/>
+  <path class="p" pathLength="1" style="animation-delay:4.2s" d="M364 360 L364 242 L379 242 L379 154 L394 154 L394 106 L407 106 L407 76 L433 76 L433 106 L446 106 L446 154 L461 154 L461 242 L476 242 L476 360"/>
+  <path class="t" pathLength="1" style="animation-delay:2.2s;animation-duration:.6s" d="M420 76 L420 24"/>
+  <circle class="pad" cx="420" cy="24" r="2.6" style="animation-delay:2.7s;stroke:#42ffb3"/>
+  <circle class="pad" cx="364" cy="242" r="2.4" style="animation-delay:1.3s"/>
+  <circle class="pad" cx="379" cy="242" r="2.4" style="animation-delay:1.4s"/>
+  <circle class="pad" cx="379" cy="154" r="2.4" style="animation-delay:1.5s"/>
+  <circle class="pad" cx="394" cy="154" r="2.4" style="animation-delay:1.5s"/>
+  <circle class="pad" cx="394" cy="106" r="2.4" style="animation-delay:1.6s"/>
+  <circle class="pad" cx="407" cy="106" r="2.4" style="animation-delay:1.7s"/>
+  <circle class="pad" cx="407" cy="76" r="2.4" style="animation-delay:1.8s"/>
+  <circle class="pad" cx="433" cy="76" r="2.4" style="animation-delay:1.9s"/>
+  <circle class="pad" cx="433" cy="106" r="2.4" style="animation-delay:1.9s"/>
+  <circle class="pad" cx="446" cy="106" r="2.4" style="animation-delay:2s"/>
+  <circle class="pad" cx="446" cy="154" r="2.4" style="animation-delay:2.1s"/>
+  <circle class="pad" cx="461" cy="154" r="2.4" style="animation-delay:2.2s"/>
+  <circle class="pad" cx="461" cy="242" r="2.4" style="animation-delay:2.3s"/>
+  <circle class="pad" cx="476" cy="242" r="2.4" style="animation-delay:2.3s"/>
+  <circle class="via" cx="403.5" cy="348" r="1.2" style="animation-delay:1.9s;fill-opacity:.45"/>
+  <circle class="lit" cx="414.5" cy="348" r="1.6" style="animation-delay:2s,0.6s"/>
+  <circle class="via" cx="425.5" cy="348" r="1.2" style="animation-delay:2.1s;fill-opacity:.45"/>
+  <circle class="via" cx="425.5" cy="335" r="1.2" style="animation-delay:2s;fill-opacity:.45"/>
+  <circle class="lit" cx="403.5" cy="309" r="1.6" style="animation-delay:2s,6.2s"/>
+  <circle class="via" cx="458.5" cy="309" r="1.2" style="animation-delay:2.2s;fill-opacity:.45"/>
+  <circle class="via" cx="381.5" cy="296" r="1.2" style="animation-delay:2.2s;fill-opacity:.45"/>
+  <circle class="via" cx="381.5" cy="283" r="1.2" style="animation-delay:2.1s;fill-opacity:.45"/>
+  <circle class="via" cx="392.5" cy="283" r="1.2" style="animation-delay:2.2s;fill-opacity:.45"/>
+  <circle class="via" cx="403.5" cy="283" r="1.2" style="animation-delay:2.3s;fill-opacity:.45"/>
+  <circle class="via" cx="414.5" cy="283" r="1.2" style="animation-delay:2.3s;fill-opacity:.45"/>
+  <circle class="via" cx="425.5" cy="283" r="1.2" style="animation-delay:2.3s;fill-opacity:.45"/>
+  <circle class="lit" cx="436.5" cy="283" r="1.6" style="animation-delay:2.1s,0.2s"/>
+  <circle class="via" cx="381.5" cy="270" r="1.2" style="animation-delay:2.3s;fill-opacity:.45"/>
+  <circle class="lit" cx="403.5" cy="270" r="1.6" style="animation-delay:2.2s,0.1s"/>
+  <circle class="via" cx="447.5" cy="270" r="1.2" style="animation-delay:2.3s;fill-opacity:.45"/>
+  <path class="t" pathLength="1" style="animation-delay:0.3s;animation-duration:.5s" d="M500 360 L500 392"/>
+  <circle class="pad" cx="500" cy="392" r="3" style="animation-delay:0.5s"/>
+  <path class="t" pathLength="1" style="animation-delay:0.3s;animation-duration:.5s" d="M560 360 L560 372 L546 386 L546 392"/>
+  <circle class="pad" cx="546" cy="392" r="3" style="animation-delay:0.5s"/>
+  <path class="t" pathLength="1" style="animation-delay:0.7s" d="M494 360 L494 264 L566 264 L566 360"/>
+  <path class="p" pathLength="1" style="animation-delay:3.9s" d="M494 360 L494 264 L566 264 L566 360"/>
+  <circle class="pad" cx="494" cy="264" r="2.4" style="animation-delay:1.1s"/>
+  <circle class="pad" cx="566" cy="264" r="2.4" style="animation-delay:1.1s"/>
+  <circle class="lit" cx="508" cy="335" r="1.6" style="animation-delay:1.8s,1.6s"/>
+  <circle class="via" cx="530" cy="335" r="1.2" style="animation-delay:1.8s;fill-opacity:.45"/>
+  <circle class="via" cx="508" cy="322" r="1.2" style="animation-delay:1.6s;fill-opacity:.45"/>
+  <circle class="via" cx="530" cy="322" r="1.2" style="animation-delay:1.9s;fill-opacity:.45"/>
+  <circle class="via" cx="552" cy="322" r="1.2" style="animation-delay:1.8s;fill-opacity:.45"/>
+  <circle class="via" cx="530" cy="296" r="1.2" style="animation-delay:1.7s;fill-opacity:.45"/>
+  <circle class="via" cx="541" cy="296" r="1.2" style="animation-delay:2.1s;fill-opacity:.45"/>
+  <circle class="lit" cx="552" cy="296" r="1.6" style="animation-delay:1.8s,6.6s"/>
+  <circle class="via" cx="530" cy="283" r="1.2" style="animation-delay:1.7s;fill-opacity:.45"/>
+  <path class="room" style="animation-delay:2.3s,2.3s" d="M494 264 L494 114 L566 114 L566 264"/>
+  <text x="570" y="122" class="room" style="animation-delay:2.6s,0s;stroke:none;fill:#e0b25c;font:9px ui-monospace,Consolas,monospace">+15F</text>
+  <g class="crane" style="animation-delay:2.5s">
+      <path d="M539 264 V146 M549 264 V146 M539 264 L549 252 M549 264 L539 252 M539 252 L549 240 M549 252 L539 240 M539 240 L549 228 M549 240 L539 228 M539 228 L549 216 M549 228 L539 216 M539 216 L549 204 M549 216 L539 204 M539 204 L549 192 M549 204 L539 192 M539 192 L549 180 M549 192 L539 180 M539 180 L549 168 M549 180 L539 168 M539 168 L549 156 M549 168 L539 156 M539 156 L549 144 M549 156 L539 144"/>
+      <path d="M468 146 H594 M468 153 H586 L594 146 M544 124 L468 146 M544 124 L594 146 M539 146 L544 124 L549 146"/>
+      <rect x="472" y="153" width="18" height="12" fill="#05070b"/>
+    </g>
+  <g class="crane" style="animation-delay:2.5s"><g class="swing" style="transform-origin:516px 153px">
+      <path d="M516 153 V204"/>
+      <circle cx="516" cy="215" r="11" fill="#05070b"/>
+      <path d="M510 210 A8 8 0 0 1 518 207" stroke-opacity=".6"/>
+    </g></g>
+  <path class="t" pathLength="1" style="animation-delay:0.2s;animation-duration:.5s" d="M610 360 L610 392"/>
+  <circle class="pad" cx="610" cy="392" r="3" style="animation-delay:0.3s"/>
+  <path class="t" pathLength="1" style="animation-delay:0.2s;animation-duration:.5s" d="M626 360 L626 372 L616.7 381.3 L616.7 392"/>
+  <circle class="pad" cx="616.7" cy="392" r="3" style="animation-delay:0.3s"/>
+  <path class="t" pathLength="1" style="animation-delay:0.5s" d="M604 360 L604 78 L632 78 L632 360"/>
+  <path class="p" pathLength="1" style="animation-delay:2.6s" d="M604 360 L604 78 L632 78 L632 360"/>
+  <circle class="pad" cx="604" cy="78" r="2.4" style="animation-delay:0.9s"/>
+  <circle class="pad" cx="632" cy="78" r="2.4" style="animation-delay:1s"/>
+  <circle class="via" cx="618" cy="348" r="1.2" style="animation-delay:1.5s;fill-opacity:.45"/>
+  <circle class="lit" cx="618" cy="335" r="1.6" style="animation-delay:1.5s,4.4s"/>
+  <circle class="via" cx="618" cy="257" r="1.2" style="animation-delay:2s;fill-opacity:.45"/>
+  <circle class="lit" cx="618" cy="179" r="1.6" style="animation-delay:2.1s,4.5s"/>
+  <circle class="via" cx="618" cy="140" r="1.2" style="animation-delay:2s;fill-opacity:.45"/>
+  <circle class="lit" cx="618" cy="127" r="1.6" style="animation-delay:2.1s,2.4s"/>
+  <circle class="via" cx="618" cy="114" r="1.2" style="animation-delay:2s;fill-opacity:.45"/>
+  <circle class="lit" cx="618" cy="101" r="1.6" style="animation-delay:2.3s,6.1s"/>
+  <path class="t" pathLength="1" style="animation-delay:0.3s;animation-duration:.5s" d="M661 360 L661 392"/>
+  <circle class="pad" cx="661" cy="392" r="3" style="animation-delay:0.5s"/>
+  <path class="t" pathLength="1" style="animation-delay:0.3s;animation-duration:.5s" d="M719 360 L719 372 L705 386 L705 392"/>
+  <circle class="pad" cx="705" cy="392" r="3" style="animation-delay:0.5s"/>
+  <path class="t" pathLength="1" style="animation-delay:0.7s" d="M655 360 L655 222 L665 222 L665 170 L715 170 L715 222 L725 222 L725 360"/>
+  <path class="p" pathLength="1" style="animation-delay:2.4s" d="M655 360 L655 222 L665 222 L665 170 L715 170 L715 222 L725 222 L725 360"/>
+  <circle class="pad" cx="655" cy="222" r="2.4" style="animation-delay:1.1s"/>
+  <circle class="pad" cx="665" cy="222" r="2.4" style="animation-delay:1.2s"/>
+  <circle class="pad" cx="665" cy="170" r="2.4" style="animation-delay:1.3s"/>
+  <circle class="pad" cx="715" cy="170" r="2.4" style="animation-delay:1.3s"/>
+  <circle class="pad" cx="715" cy="222" r="2.4" style="animation-delay:1.4s"/>
+  <circle class="pad" cx="725" cy="222" r="2.4" style="animation-delay:1.5s"/>
+  <circle class="via" cx="684.5" cy="348" r="1.2" style="animation-delay:2s;fill-opacity:.45"/>
+  <circle class="via" cx="706.5" cy="348" r="1.2" style="animation-delay:1.7s;fill-opacity:.45"/>
+  <circle class="via" cx="695.5" cy="335" r="1.2" style="animation-delay:1.9s;fill-opacity:.45"/>
+  <circle class="via" cx="673.5" cy="322" r="1.2" style="animation-delay:2s;fill-opacity:.45"/>
+  <circle class="via" cx="684.5" cy="322" r="1.2" style="animation-delay:1.8s;fill-opacity:.45"/>
+  <circle class="via" cx="695.5" cy="322" r="1.2" style="animation-delay:2s;fill-opacity:.45"/>
+  <circle class="via" cx="706.5" cy="296" r="1.2" style="animation-delay:1.8s;fill-opacity:.45"/>
+  <circle class="via" cx="684.5" cy="283" r="1.2" style="animation-delay:2s;fill-opacity:.45"/>
+  <circle class="via" cx="695.5" cy="270" r="1.2" style="animation-delay:1.9s;fill-opacity:.45"/>
+  <circle class="via" cx="706.5" cy="270" r="1.2" style="animation-delay:2.1s;fill-opacity:.45"/>
+  <circle class="via" cx="673.5" cy="244" r="1.2" style="animation-delay:2s;fill-opacity:.45"/>
+  <circle class="via" cx="684.5" cy="244" r="1.2" style="animation-delay:2.1s;fill-opacity:.45"/>
+  <circle class="via" cx="706.5" cy="244" r="1.2" style="animation-delay:1.9s;fill-opacity:.45"/>
+  <path class="t" pathLength="1" style="animation-delay:0.6s;animation-duration:.5s" d="M760 360 L760 392"/>
+  <circle class="pad" cx="760" cy="392" r="3" style="animation-delay:0.7s"/>
+  <path class="t" pathLength="1" style="animation-delay:0.6s;animation-duration:.5s" d="M840 360 L840 372 L826 386 L826 392"/>
+  <circle class="pad" cx="826" cy="392" r="3" style="animation-delay:0.7s"/>
+  <path class="t" pathLength="1" style="animation-delay:0.9s" d="M754 360 L780 98 L820 98 L846 360"/>
+  <path class="p" pathLength="1" style="animation-delay:4.6s" d="M754 360 L780 98 L820 98 L846 360"/>
+  <path class="t" pathLength="1" style="animation-delay:2.2s;animation-duration:.6s" d="M800 98 L800 38"/>
+  <circle class="pad" cx="800" cy="38" r="2.6" style="animation-delay:2.7s;stroke:#42ffb3"/>
+  <circle class="pad" cx="780" cy="98" r="2.4" style="animation-delay:1.3s"/>
+  <circle class="pad" cx="820" cy="98" r="2.4" style="animation-delay:1.4s"/>
+  <circle class="via" cx="800" cy="348" r="1.2" style="animation-delay:2.1s;fill-opacity:.45"/>
+  <circle class="via" cx="811" cy="335" r="1.2" style="animation-delay:2.1s;fill-opacity:.45"/>
+  <circle class="via" cx="811" cy="322" r="1.2" style="animation-delay:1.9s;fill-opacity:.45"/>
+  <circle class="via" cx="789" cy="309" r="1.2" style="animation-delay:2.3s;fill-opacity:.45"/>
+  <circle class="via" cx="811" cy="309" r="1.2" style="animation-delay:2.1s;fill-opacity:.45"/>
+  <circle class="lit" cx="789" cy="296" r="1.6" style="animation-delay:2s,3.3s"/>
+  <circle class="lit" cx="800" cy="296" r="1.6" style="animation-delay:2.2s,2.8s"/>
+  <circle class="via" cx="789" cy="283" r="1.2" style="animation-delay:2.1s;fill-opacity:.45"/>
+  <circle class="lit" cx="800" cy="283" r="1.6" style="animation-delay:2.1s,3.1s"/>
+  <circle class="via" cx="811" cy="283" r="1.2" style="animation-delay:2.2s;fill-opacity:.45"/>
+  <circle class="via" cx="811" cy="257" r="1.2" style="animation-delay:2.3s;fill-opacity:.45"/>
+  <circle class="via" cx="789" cy="231" r="1.2" style="animation-delay:2.1s;fill-opacity:.45"/>
+  <circle class="via" cx="800" cy="231" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="811" cy="218" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="789" cy="205" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="lit" cx="789" cy="192" r="1.6" style="animation-delay:2.5s,3.6s"/>
+  <circle class="via" cx="800" cy="179" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <path class="t" pathLength="1" style="animation-delay:0.8s;animation-duration:.5s" d="M868 360 L868 392"/>
+  <circle class="pad" cx="868" cy="392" r="3" style="animation-delay:1s"/>
+  <path class="t" pathLength="1" style="animation-delay:0.8s;animation-duration:.5s" d="M936 360 L936 372 L922 386 L922 392"/>
+  <circle class="pad" cx="922" cy="392" r="3" style="animation-delay:1s"/>
+  <path class="t" pathLength="1" style="animation-delay:1.2s" d="M862 360 L862 252 L942 252 L942 360"/>
+  <path class="p" pathLength="1" style="animation-delay:4.8s" d="M862 360 L862 252 L942 252 L942 360"/>
+  <circle class="pad" cx="862" cy="252" r="2.4" style="animation-delay:1.6s"/>
+  <circle class="pad" cx="942" cy="252" r="2.4" style="animation-delay:1.6s"/>
+  <circle class="via" cx="891" cy="348" r="1.2" style="animation-delay:2.3s;fill-opacity:.45"/>
+  <circle class="via" cx="913" cy="348" r="1.2" style="animation-delay:2.3s;fill-opacity:.45"/>
+  <circle class="via" cx="880" cy="335" r="1.2" style="animation-delay:2.5s;fill-opacity:.45"/>
+  <circle class="via" cx="913" cy="335" r="1.2" style="animation-delay:2.3s;fill-opacity:.45"/>
+  <circle class="via" cx="880" cy="322" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="902" cy="322" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="924" cy="322" r="1.2" style="animation-delay:2.1s;fill-opacity:.45"/>
+  <circle class="via" cx="880" cy="309" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="891" cy="283" r="1.2" style="animation-delay:2.2s;fill-opacity:.45"/>
+  <circle class="lit" cx="902" cy="283" r="1.6" style="animation-delay:2.5s,0.8s"/>
+  <circle class="via" cx="913" cy="283" r="1.2" style="animation-delay:2.3s;fill-opacity:.45"/>
+  <circle class="lit" cx="924" cy="283" r="1.6" style="animation-delay:2.5s,2.1s"/>
+  <circle class="via" cx="902" cy="270" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <path class="room" style="animation-delay:2.8s,2.8s" d="M862 252 L862 162 L942 162 L942 252"/>
+  <text x="946" y="170" class="room" style="animation-delay:3.1s,0s;stroke:none;fill:#e0b25c;font:9px ui-monospace,Consolas,monospace">+9F</text>
+  <path class="t" pathLength="1" style="animation-delay:1s;animation-duration:.5s" d="M958 360 L958 392"/>
+  <circle class="pad" cx="958" cy="392" r="3" style="animation-delay:1.1s"/>
+  <path class="t" pathLength="1" style="animation-delay:1s;animation-duration:.5s" d="M1006 360 L1006 372 L992 386 L992 392"/>
+  <circle class="pad" cx="992" cy="392" r="3" style="animation-delay:1.1s"/>
+  <path class="t" pathLength="1" style="animation-delay:1.3s" d="M952 360 L952 172 L962 172 L962 132 L1002 132 L1002 172 L1012 172 L1012 360"/>
+  <path class="p" pathLength="1" style="animation-delay:3.1s" d="M952 360 L952 172 L962 172 L962 132 L1002 132 L1002 172 L1012 172 L1012 360"/>
+  <circle class="pad" cx="952" cy="172" r="2.4" style="animation-delay:1.7s"/>
+  <circle class="pad" cx="962" cy="172" r="2.4" style="animation-delay:1.8s"/>
+  <circle class="pad" cx="962" cy="132" r="2.4" style="animation-delay:1.9s"/>
+  <circle class="pad" cx="1002" cy="132" r="2.4" style="animation-delay:2s"/>
+  <circle class="pad" cx="1002" cy="172" r="2.4" style="animation-delay:2s"/>
+  <circle class="pad" cx="1012" cy="172" r="2.4" style="animation-delay:2.1s"/>
+  <circle class="lit" cx="965.5" cy="348" r="1.6" style="animation-delay:2.6s,3.3s"/>
+  <circle class="via" cx="976.5" cy="348" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="lit" cx="965.5" cy="335" r="1.6" style="animation-delay:2.5s,5.2s"/>
+  <circle class="via" cx="976.5" cy="335" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="976.5" cy="322" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="via" cx="965.5" cy="309" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="976.5" cy="309" r="1.2" style="animation-delay:2.5s;fill-opacity:.45"/>
+  <circle class="via" cx="998.5" cy="296" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="976.5" cy="283" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="via" cx="987.5" cy="283" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="via" cx="998.5" cy="283" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="lit" cx="976.5" cy="270" r="1.6" style="animation-delay:2.7s,3.1s"/>
+  <circle class="via" cx="987.5" cy="270" r="1.2" style="animation-delay:2.4s;fill-opacity:.45"/>
+  <circle class="via" cx="976.5" cy="244" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="lit" cx="987.5" cy="244" r="1.6" style="animation-delay:2.5s,0.4s"/>
+  <circle class="via" cx="965.5" cy="231" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="via" cx="987.5" cy="231" r="1.2" style="animation-delay:2.8s;fill-opacity:.45"/>
+  <circle class="via" cx="987.5" cy="218" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="via" cx="998.5" cy="218" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="via" cx="998.5" cy="205" r="1.2" style="animation-delay:2.9s;fill-opacity:.45"/>
+  <circle class="via" cx="987.5" cy="192" r="1.2" style="animation-delay:3s;fill-opacity:.45"/>
+  <path class="t" pathLength="1" style="animation-delay:1.2s;animation-duration:.5s" d="M1032 360 L1032 392"/>
+  <circle class="pad" cx="1032" cy="392" r="3" style="animation-delay:1.3s"/>
+  <path class="t" pathLength="1" style="animation-delay:1.2s;animation-duration:.5s" d="M1092 360 L1092 372 L1078 386 L1078 392"/>
+  <circle class="pad" cx="1078" cy="392" r="3" style="animation-delay:1.3s"/>
+  <path class="t" pathLength="1" style="animation-delay:1.5s" d="M1026 360 L1026 272 L1098 272 L1098 360"/>
+  <path class="p" pathLength="1" style="animation-delay:4.8s" d="M1026 360 L1026 272 L1098 272 L1098 360"/>
+  <circle class="pad" cx="1026" cy="272" r="2.4" style="animation-delay:1.9s"/>
+  <circle class="pad" cx="1098" cy="272" r="2.4" style="animation-delay:2s"/>
+  <circle class="via" cx="1062" cy="348" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="via" cx="1062" cy="335" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="via" cx="1084" cy="335" r="1.2" style="animation-delay:2.8s;fill-opacity:.45"/>
+  <circle class="via" cx="1040" cy="322" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="via" cx="1040" cy="309" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="via" cx="1062" cy="309" r="1.2" style="animation-delay:2.5s;fill-opacity:.45"/>
+  <circle class="via" cx="1073" cy="309" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="lit" cx="1084" cy="309" r="1.6" style="animation-delay:2.6s,2.9s"/>
+  <circle class="via" cx="1062" cy="296" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="lit" cx="1084" cy="296" r="1.6" style="animation-delay:2.7s,0.3s"/>
+  <path class="room" style="animation-delay:3.1s,3.1s" d="M1026 272 L1026 216 L1098 216 L1098 272"/>
+  <text x="1102" y="224" class="room" style="animation-delay:3.4s,0s;stroke:none;fill:#e0b25c;font:9px ui-monospace,Consolas,monospace">+6F</text>
+  <path class="t" pathLength="1" style="animation-delay:1.3s;animation-duration:.5s" d="M1118 360 L1118 392"/>
+  <circle class="pad" cx="1118" cy="392" r="3" style="animation-delay:1.5s"/>
+  <path class="t" pathLength="1" style="animation-delay:1.3s;animation-duration:.5s" d="M1166 360 L1166 372 L1152 386 L1152 392"/>
+  <circle class="pad" cx="1152" cy="392" r="3" style="animation-delay:1.5s"/>
+  <path class="t" pathLength="1" style="animation-delay:1.7s" d="M1112 360 L1112 210 L1172 210 L1172 360"/>
+  <path class="p" pathLength="1" style="animation-delay:4.1s" d="M1112 360 L1112 210 L1172 210 L1172 360"/>
+  <circle class="pad" cx="1112" cy="210" r="2.4" style="animation-delay:2.1s"/>
+  <circle class="pad" cx="1172" cy="210" r="2.4" style="animation-delay:2.2s"/>
+  <circle class="via" cx="1136.5" cy="348" r="1.2" style="animation-delay:2.9s;fill-opacity:.45"/>
+  <circle class="via" cx="1158.5" cy="348" r="1.2" style="animation-delay:2.9s;fill-opacity:.45"/>
+  <circle class="via" cx="1125.5" cy="335" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="via" cx="1136.5" cy="335" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="via" cx="1147.5" cy="335" r="1.2" style="animation-delay:2.9s;fill-opacity:.45"/>
+  <circle class="via" cx="1158.5" cy="335" r="1.2" style="animation-delay:2.6s;fill-opacity:.45"/>
+  <circle class="via" cx="1125.5" cy="322" r="1.2" style="animation-delay:2.9s;fill-opacity:.45"/>
+  <circle class="via" cx="1125.5" cy="309" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="via" cx="1136.5" cy="309" r="1.2" style="animation-delay:2.7s;fill-opacity:.45"/>
+  <circle class="lit" cx="1147.5" cy="309" r="1.6" style="animation-delay:2.9s,6.8s"/>
+  <circle class="via" cx="1158.5" cy="309" r="1.2" style="animation-delay:2.9s;fill-opacity:.45"/>
+  <circle class="via" cx="1125.5" cy="296" r="1.2" style="animation-delay:3s;fill-opacity:.45"/>
+  <circle class="via" cx="1125.5" cy="283" r="1.2" style="animation-delay:2.9s;fill-opacity:.45"/>
+  <circle class="lit" cx="1136.5" cy="283" r="1.6" style="animation-delay:2.9s,5.5s"/>
+  <circle class="via" cx="1158.5" cy="270" r="1.2" style="animation-delay:3.1s;fill-opacity:.45"/>
+  <circle class="via" cx="1158.5" cy="257" r="1.2" style="animation-delay:2.9s;fill-opacity:.45"/>
+  <circle class="via" cx="1136.5" cy="244" r="1.2" style="animation-delay:2.8s;fill-opacity:.45"/>
+  <circle class="lit" cx="1125.5" cy="231" r="1.6" style="animation-delay:3s,1.3s"/>
+  <circle class="lit" cx="1147.5" cy="231" r="1.6" style="animation-delay:3.2s,3.9s"/>
+</svg>
